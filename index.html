@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>특일 D-day 플래너</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header><h1>📅 특일 D-day 플래너</h1><div id="userBox" hidden><span id="userName"></span><button id="logoutBtn">로그아웃</button></div></header>
+
+  <!-- 인증 화면 -->
+  <main id="authView">
+    <div class="card auth">
+      <div class="tabs"><button id="tabLogin" class="on">로그인</button><button id="tabSignup">회원가입</button></div>
+      <form id="authForm">
+        <input id="name" type="text" placeholder="이름" hidden />
+        <input id="email" type="email" placeholder="이메일 (ID)" required />
+        <input id="pw" type="password" placeholder="비밀번호 (6자 이상)" required minlength="6" />
+        <button id="authSubmit" type="submit">로그인</button>
+        <p id="authMsg" class="msg"></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- 메인 화면 -->
+  <main id="appView" hidden>
+    <section class="card today">
+      <h2>오늘은 무슨 날?</h2>
+      <p id="todayDate"></p>
+      <div id="todayInfo">불러오는 중…</div>
+      <form id="quickForm" class="row">
+        <input id="quickText" placeholder="오늘은 ○○ 기념일이에요! (예: 우리 만난 지 100일)" required />
+        <button type="submit">오늘 기념일 저장</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>다가오는 휴일 D-day</h2>
+      <ul id="ddayList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>특일 조회 · 검색</h2>
+      <div class="row">
+        <select id="year"></select>
+        <select id="month"></select>
+        <input id="keyword" placeholder="이름 검색 (올해 전체: 예 설날, 한글날)" />
+        <button id="searchBtn">검색</button>
+      </div>
+      <p id="listMsg" class="msg"></p>
+      <ul id="dayList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>🗒️ 나의 기념일 노트</h2>
+      <form id="noteForm" class="col">
+        <div class="row">
+          <input id="noteDate" type="date" required />
+          <input id="noteTitle" placeholder="기념일 이름" required />
+        </div>
+        <textarea id="noteBody" rows="3" placeholder="메모 내용"></textarea>
+        <input id="noteId" type="hidden" />
+        <div class="row"><button type="submit" id="noteSubmit">노트 저장</button><button type="button" id="noteCancel" hidden>수정 취소</button></div>
+      </form>
+      <input id="noteSearch" placeholder="내 노트 검색 (제목/내용)" />
+      <ul id="noteList" class="list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
