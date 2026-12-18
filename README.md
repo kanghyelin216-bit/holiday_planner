@@ -2,7 +2,7 @@
 
 공공데이터포털 **한국천문연구원_특일 정보** API로 공휴일·기념일을 조회하고, 다가오는 휴일 D-day와 나만의 기념일 노트를 관리하는 웹앱입니다.
 
-- **배포 주소**: https://<아이디>.github.io/<저장소명>/
+- **배포 주소**: [https://kanghyelin216-bit.github.io/holiday_planner/]
 - **테스트 계정**: kmoonki@hywoman.ac.kr / 123456 / 홍길동
 
 ## 1. 프로젝트 주제
